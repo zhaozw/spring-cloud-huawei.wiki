@@ -4,6 +4,7 @@ Seata作为一款优秀的分布式事务解决方案，Seata也支持很多注�
 demo还是继续按照gateway consumer provider的架构，provider有3个，1调用2,3，正常调用和触发回滚，3中触发异常，让1,2回滚。
 场景介绍，consumer通过producer-order下订单，producer-order通过producer-stock减库存，producer-order通过producer-user更新用户余额，
 # 开发过程
+在pom.xml文件的dependencyManagement里面
 增加Seata依赖
 ```
       </dependency>
@@ -41,6 +42,33 @@ demo还是继续按照gateway consumer provider的架构，provider有3个，1�
                     </exclusion>
                 </exclusions>
             </dependency>
+```
+在provider的pom.xml文件的dependencies节点下添加
+```
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.mybatis.spring.boot</groupId>
+            <artifactId>mybatis-spring-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.seata</groupId>
+            <artifactId>seata-spring-boot-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.cloud</groupId>
+            <artifactId>spring-cloud-starter-alibaba-seata</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>druid-spring-boot-starter</artifactId>
+        </dependency>
 ```
 # 运行效果
 也可以返回一个大对象，包含相关数据，一个是before的一个是after的，正常的情况下是有变化的，异常的情况下是没有变化的，从而
