@@ -43,7 +43,7 @@ demo还是继续按照gateway consumer provider的架构，provider有3个，1�
                 </exclusions>
             </dependency>
 ```
-在provider的pom.xml文件的dependencies节点下添加
+在provider(依赖Seata的项目)的pom.xml文件的dependencies节点下添加
 ```
         <dependency>
             <groupId>org.springframework.boot</groupId>
