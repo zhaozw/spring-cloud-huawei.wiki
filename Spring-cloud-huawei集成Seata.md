@@ -5,6 +5,7 @@ demo还是继续按照gateway consumer provider的架构，provider有3个，1�
 场景介绍，consumer通过producer-order下订单，producer-order通过producer-stock减库存，producer-order通过producer-user更新用户余额，
 # 开发过程
 增加Seata依赖
+```
       </dependency>
             <dependency>
                 <groupId>io.seata</groupId>
@@ -21,7 +22,9 @@ demo还是继续按照gateway consumer provider的架构，provider有3个，1�
                 <artifactId>spring-cloud-starter-alibaba-seata</artifactId>
                 <version>${seata-alibaba-starter.version}</version>
             </dependency>
+```
 增加mysql和mybatis依赖
+```
             <dependency>
                 <groupId>mysql</groupId>
                 <artifactId>mysql-connector-java</artifactId>
@@ -38,4 +41,6 @@ demo还是继续按照gateway consumer provider的架构，provider有3个，1�
                     </exclusion>
                 </exclusions>
             </dependency>
-# 运行效果，也可以返回一个大对象，包含相关数据，一个是before的一个是after的，正常的情况下是有变化的，异常的情况下是没有变化的，从而
+```
+# 运行效果
+也可以返回一个大对象，包含相关数据，一个是before的一个是after的，正常的情况下是有变化的，异常的情况下是没有变化的，从而
