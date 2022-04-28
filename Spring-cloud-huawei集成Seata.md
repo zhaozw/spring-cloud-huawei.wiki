@@ -1,5 +1,5 @@
 # 背景介绍
-Seata作为一款优秀的分布式事务解决方案，Seata也支持很多注册中心和配置中心，但目前Seata还不支持cse，对应的[PR]（https://github.com/seata/seata/pull/4513）已经提交到Seata社区，也可以通过源码构建[Seata源码](https://github.com/zhaozw/seata/tree/servicecomb6)体验一下[demo](https://github.com/zhaozw/spring-cloud-huawei-samples/tree/seata/seata).
+Seata作为一款优秀的分布式事务解决方案，Seata也支持很多注册中心和配置中心，但目前Seata还不支持cse，对应的[PR](https://github.com/seata/seata/pull/4513)已经提交到Seata社区，也可以通过源码构建[Seata源码](https://github.com/zhaozw/seata/tree/servicecomb6)体验一下[demo](https://github.com/zhaozw/spring-cloud-huawei-samples/tree/seata/seata).
 # demo设计
 demo还是继续按照gateway consumer provider的架构，provider有3个，1调用2,3，正常调用和触发回滚，3中触发异常，让1,2回滚。
 场景介绍，consumer通过producer-order下订单，producer-order通过producer-stock减库存，producer-order通过producer-user更新用户余额，
