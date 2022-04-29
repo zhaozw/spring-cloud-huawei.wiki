@@ -4,6 +4,7 @@ Seata作为一款优秀的分布式事务解决方案，Seata也支持很多注�
 demo还是继续按照gateway consumer provider的架构，provider有3个，producer-order，producer-storage和producer-account。
 场景介绍，consumer通过producer-order下订单，producer-order通过producer-storage减库存，producer-order通过producer-account更新用户余额，consumer提供两个接口，一个是可以正常调用的，一个是调用过程中发生异常，然后触发回滚的。如果想体验demo，需要按照demo的readme操作。
 # 开发过程
+首先添加依赖
 在pom.xml文件的dependencyManagement里面
 增加Seata依赖
 ```
@@ -70,10 +71,10 @@ demo还是继续按照gateway consumer provider的架构，provider有3个，pro
             <artifactId>druid-spring-boot-starter</artifactId>
         </dependency>
 ```
-依赖添加好之后Seata的用法是非常简单的，只需在需要分布式事务的方法前加上如下注解即可
+依赖添加好之后，还需要修改java代码，只需在需要分布式事务的方法前加上如下注解即可
 ```
 @GlobalTransactional(rollbackFor = Exception.class)
 ```
-GlobalTransactional的其它用法，可以参考Seata官方的[samples](https://github.com/seata/seata-samples)，示例中的订单也是根据官方的示例移植过来的。
+GlobalTransactional的相关参数设置可以参考官方文档或者[samples](https://github.com/seata/seata-samples)，示例中的订单也是根据官方的示例移植过来的。
 # 运行效果
 对数据库进行查询，获取相关数据，执行订单操作，无论是否回滚再次执行数据库操作，正常情况下数据应该有变化，回滚情况下数据应该不变（如果回滚是异步的，则需要sleep之后再查询）
