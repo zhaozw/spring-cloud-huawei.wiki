@@ -77,4 +77,36 @@ demo还是继续按照gateway consumer provider的架构，provider有3个，pro
 ```
 GlobalTransactional的相关参数设置可以参考官方文档或者[samples](https://github.com/seata/seata-samples)，示例中的订单也是根据官方的示例移植过来的。
 # 运行效果
-对数据库进行查询，获取相关数据，执行订单操作，无论是否回滚再次执行数据库操作，正常情况下数据应该有变化，回滚情况下数据应该不变（如果回滚是异步的，则需要sleep之后再查询）
+对数据库进行查询，获取相关数据，执行订单操作，无论是否回滚再次执行数据库操作，正常情况下数据应该有变化，回滚情况下数据应该不变.
+错误请求 http://localhost:9090/createRollbackOrder
+```{
+    "before": {
+        "account": {
+            "id": 1,
+            "residue": 10000,
+            "total": 10000,
+            "used": 0
+        },
+        "storage": {
+            "id": 1,
+            "residue": 1000,
+            "total": 1000,
+            "used": 0
+        }
+    },
+    "after": {
+        "account": {
+            "id": 1,
+            "residue": 10000,
+            "total": 10000,
+            "used": 0
+        },
+        "storage": {
+            "id": 1,
+            "residue": 1000,
+            "total": 1000,
+            "used": 0
+        }
+    }
+}
+```
