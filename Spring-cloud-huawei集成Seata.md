@@ -79,7 +79,8 @@ GlobalTransactional的相关参数设置可以参考官方文档或者[samples](
 # 运行效果
 对数据库进行查询，获取相关数据，执行订单操作，无论是否回滚再次执行数据库操作，正常情况下数据应该有变化，回滚情况下数据应该不变.
 错误请求 http://localhost:9090/createRollbackOrder
-```{
+```
+{
     "before": {
         "account": {
             "id": 1,
@@ -106,6 +107,39 @@ GlobalTransactional的相关参数设置可以参考官方文档或者[samples](
             "residue": 1000,
             "total": 1000,
             "used": 0
+        }
+    }
+}
+```
+正常请求 http://localhost:9090/createSuccessOrder
+```
+{
+    "before": {
+        "account": {
+            "id": 1,
+            "residue": 10000,
+            "total": 10000,
+            "used": 0
+        },
+        "storage": {
+            "id": 1,
+            "residue": 1000,
+            "total": 1000,
+            "used": 0
+        }
+    },
+    "after": {
+        "account": {
+            "id": 1,
+            "residue": 9800,
+            "total": 10000,
+            "used": 200
+        },
+        "storage": {
+            "id": 1,
+            "residue": 990,
+            "total": 1000,
+            "used": 10
         }
     }
 }
